@@ -63,8 +63,6 @@ int main(int argc, char **argv)
 
     Grafo g = lerGrafo(arquivo);
 
-    printf("%s", g.nomes[1]);
-   // printf("%s", g.nomes[0]);
     fclose(arquivo);
 
 
