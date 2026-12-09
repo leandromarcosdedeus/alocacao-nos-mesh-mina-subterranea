@@ -38,6 +38,50 @@ Grafo lerGrafo(FILE *arquivo)
     return g;
 }
 
+int verificaConectividade(Grafo g)
+{
+    int matriz_aux[g.n][g.n];
+
+    for(int i =0; i < g.n; i++){
+        for(int j = 0; j < g.n; j++){
+            matriz_aux[i][j] = g.adj[i][j];
+        }
+    }
+
+    //pra verificar alteração na matriz
+    int mudou = 1;
+
+    while(mudou)
+    {
+        mudou = 0;
+        for(int i = 0; i < g.n; i++){
+            for(int j = 0; j < g.n; j++){
+                                   
+                if(matriz_aux[i][j] == 1){
+
+                for(int k = 0; k < g.n; k++){
+                        if(matriz_aux[j][k] == 1 && matriz_aux[i][k] == 0){
+                            matriz_aux[i][k] = 1;
+                            mudou = 1;
+                        }
+                    }
+                }
+            }
+        }
+
+    
+        }
+
+        for(int i = 0; i < g.n; i++){
+            for(int j = 0; j < g.n; j++){
+                if(i != j && matriz_aux[i][j] == 0){
+                    return 0;
+                }
+            }
+        }
+        return 1;
+}
+
 int main(int argc, char **argv)
 {
     char *strEntrada;
@@ -68,6 +112,7 @@ int main(int argc, char **argv)
 
     g.adj = malloc(g.n * sizeof(int *));
 
+    //preenchendo matriz de adj
     for(int i = 0;i < g.n; i++)
     {
         g.adj[i] = malloc(g.n * sizeof(int));
@@ -81,5 +126,11 @@ int main(int argc, char **argv)
                 g.adj[i][j] = 0;
             }
         }
+    }
+
+    if(verificaConectividade(g) == 1){
+        printf("Grafo conex");
+    }else{
+        printf("desc");
     }
 }
