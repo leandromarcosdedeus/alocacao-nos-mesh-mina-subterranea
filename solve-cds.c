@@ -5,6 +5,8 @@ typedef struct{
     int n;
     char **nomes;
     double **matriz;
+    int **adj;
+
 } Grafo;
 
 
@@ -59,9 +61,27 @@ int main(int argc, char **argv)
         exit(1);
     }
 
-    int n;
-    fscanf(arquivo, "%d", &n);
-    printf("%d", n);
+    Grafo g = lerGrafo(arquivo);
 
+    printf("%s", g.nomes[1]);
+   // printf("%s", g.nomes[0]);
     fclose(arquivo);
+
+
+    g.adj = malloc(g.n * sizeof(int *));
+
+    for(int i = 0;i < g.n; i++)
+    {
+        g.adj[i] = malloc(g.n * sizeof(int));
+
+        for(int j = 0; j < g.n; j++)
+        {
+            if(i != j && g.matriz[i][j] <= limiteAlcance)
+            {
+                g.adj[i][j] = 1;
+            }else{
+                g.adj[i][j] = 0;
+            }
+        }
+    }
 }
