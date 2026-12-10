@@ -1,0 +1,6 @@
+build 
+gcc solve-cds.c -o solve-cds.exe
+
+
+rodar o arquivo buildado
+.\solve-cds.exe distance.dat 40 saida.dot
