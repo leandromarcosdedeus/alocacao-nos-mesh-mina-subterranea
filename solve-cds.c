@@ -82,6 +82,52 @@ int verificaConectividade(Grafo g)
         return 1;
 }
 
+void heuristicaCDS(Grafo g)
+{
+    int estados[g.n];
+    int nCobertos = g.n;
+    int vetorAux[g.n];
+    //colocando pesos na semente
+    for(int i = 0;i < g.n; i++)
+    {
+        vetorAux[i] = 0;
+        for(int j = 0; j < g.n; j++)
+        {
+            if(g.adj[i][j] == 1){
+                vetorAux[i] = vetorAux[i] + 1;
+            }
+        }
+    }
+
+    int semente = 0;
+    //escolhendo a semente
+    for(int i = 0; i < g.n; i++){
+        if(vetorAux[i] > vetorAux[semente]){
+            semente = i; 
+        }
+    }
+
+    for(int i = 0; i < g.n; i++){
+        estados[i] = 0;
+    }
+    estados[semente] = 2;
+    nCobertos--;
+
+
+   for(int i = 0; i < g.n; i++){
+    if(g.adj[semente][i] == 1 && estados[i] == 0){
+       estados[i] = 1;
+       nCobertos--;
+    }
+    }
+
+
+    //melhor cand, cand cds, cobrir vizihos do cand
+    while(nCobertos > 0){
+
+    }
+}
+
 int main(int argc, char **argv)
 {
     char *strEntrada;
@@ -130,6 +176,7 @@ int main(int argc, char **argv)
 
     if(verificaConectividade(g) == 1){
         printf("Grafo conex");
+        heuristicaCDS(g);
     }else{
         printf("desc");
     }

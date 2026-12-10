@@ -1,0 +1,6 @@
+vertice com mais vertices vizinhos, e tentar ocnectar os vertices com maior numeros 
+2 v com mesmo numeros
+
+
+
+listar 
